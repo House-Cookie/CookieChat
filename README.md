@@ -64,6 +64,6 @@ There is no server and there are no accounts. Your conversations, personalities 
 
 ## ⚠️ Disclaimer
 
-CookieChat is a fan project, made without any profit motive, and it is **not an official product**. Cookie Run is a trademark of Devsisters Corp. The names and images in the catalog belong to their owners and are shown for fan purposes only. If you are a rights holder and want something removed, please open an issue.
+CookieChat is a fan project, made without any profit motive, and it is **not an official product**. Cookie Run is a trademark of Devsisters Corp. The names and images in the catalog belong to their owners and are shown for fan purposes only.
 
 Made with 🍪 by **House Cookie**.
