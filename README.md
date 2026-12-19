@@ -2,8 +2,6 @@
 
 A web page that imitates an **AI chat in the style of Cookie Run**: pick (or create) a Cookie, write to it, and it answers you with its own personality. Everything lives in a single HTML page: no installation and no server needed.
 
-> ⚠️ **This is a fan-made, non-profit project.** It was created by **House Cookie** and is **not official**: it is not affiliated with, sponsored by, or endorsed by Devsisters or Cookie Run. Cookie Run and all of its characters, names and images belong to their respective owners.
-
 ## 📸 Screenshots
 
 | | |
