@@ -66,4 +66,4 @@ There is no server and there are no accounts. Your conversations, personalities 
 
 CookieChat is a fan project, made without any profit motive, and it is **not an official product**. Cookie Run is a trademark of Devsisters Corp. The names and images in the catalog belong to their owners and are shown for fan purposes only.
 
-Made with 🍪 by **House Cookie**.
+Made with ❤️ by **House Cookie**.
