@@ -2,6 +2,8 @@
 
 A web page that imitates an **AI chat in the style of Cookie Run**: pick (or create) a Cookie, write to it, and it answers you with its own personality. Everything lives in a single HTML page: no installation and no server needed.
 
+> ⚠️ **This is a fan-made, non-profit project.** It was created by **House Cookie** and is **not official**: it is not affiliated with, sponsored by, or endorsed by Devsisters or Cookie Run. Cookie Run and all of its characters, names and images belong to their respective owners.
+
 ## 📸 Screenshots
 
 | | |
@@ -22,7 +24,7 @@ A web page that imitates an **AI chat in the style of Cookie Run**: pick (or cre
 - **Customize**: create your own Cookies (name, image and background), use your MyCookie, and choose from a catalog of more than 580 Cookies.
 - **Optional vision**: if your model can see images, it receives your emojis as images and the character can also send you emojis.
 - **14 languages**: Spanish, English, German, Portuguese, Russian, Korean, Chinese, Thai, Vietnamese, French, Italian, Japanese, Indonesian and Turkish.
-- **Settings**: change the wallpaper (and reset it whenever you want) and the page language.
+- **Settings**: change the wallpaper (and reset it whenever you want), the page language and the **chat bubble colors** (yours and the character's) with a live preview, a color palette, quick swatches and custom hex codes.
 - **Optional custom font** through `font.ttf`.
 
 ## 🚀 How to use it
@@ -56,6 +58,7 @@ There is no server and there are no accounts. Your conversations, personalities 
 | `fondo.png`, `defaultbg.png` | Default wallpaper and the predefined background when creating a Cookie. |
 | `yo.png`, `icon.png` | Example character and icon (House Cookie). |
 | `oc.png`, `iconoc.png` | MyCookie character and icon. |
+| `favicon.ico` | Browser tab icon. |
 | `font.ttf` | Custom font (optional: if it is missing, the system font is used). |
 | `proxy.py`, `run_proxy.bat` | Local proxy to avoid the CORS error. |
 | `characters/`, `icons/`, `backgrounds/` | Folders for your own character images, icons and backgrounds. |
@@ -63,6 +66,6 @@ There is no server and there are no accounts. Your conversations, personalities 
 
 ## ⚠️ Disclaimer
 
-CookieChat is a fan project, made without any profit motive, and it is **not an official product**. Cookie Run is a trademark of Devsisters Corp. The names and images in the catalog belong to their owners and are shown for fan purposes only.
+CookieChat is a fan project, made without any profit motive, and it is **not an official product**. Cookie Run is a trademark of Devsisters Corp. The names and images in the catalog belong to their owners and are shown for fan purposes only. If you are a rights holder and want something removed, please open an issue.
 
-Made with ❤️ by **House Cookie**.
+Made with 🍪 by **House Cookie**.

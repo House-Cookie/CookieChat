@@ -979,12 +979,13 @@
     .sala-globo {
       position: relative; align-self: flex-end; box-sizing: border-box; max-width: 78%; margin: 0 0.6em 0.8em 0;
       padding: 0.6em 0.95em; border-radius: 1em 0.2em 1em 1em;
-      background: #ffffff; color: #2a2e7a; font-size: 1.1em; line-height: 1.25; font-weight: 800;
-      white-space: pre-wrap; overflow-wrap: anywhere; box-shadow: 0 0.12em 0.35em rgba(60, 60, 140, 0.25), inset 0 0 0 0.1em #e7e8fb;
+      background: var(--gmi-bg, #ffec5f); color: var(--gmi-tx, #ffffff); font-size: 1.1em; line-height: 1.25; font-weight: 800;
+      -webkit-text-stroke: 0.14em var(--gmi-trazo, #000000); paint-order: stroke fill;
+      white-space: pre-wrap; overflow-wrap: anywhere; box-shadow: 0 0.12em 0.35em rgba(60, 60, 140, 0.25), inset 0 0 0 0.1em var(--gmi-ring, #e8d86b);
       transform-origin: top right; animation: sala-globo-nace 0.25s ease-out;
     }
     .sala-globo::after {      /* la colita de arriba a la derecha */
-      content: ""; position: absolute; top: 0; right: -0.5em; width: 0.9em; height: 0.8em; background: #ffffff;
+      content: ""; position: absolute; top: 0; right: -0.5em; width: 0.9em; height: 0.8em; background: var(--gmi-bg, #ffec5f);
       clip-path: polygon(0 0, 100% 0, 0 100%);
     }
     .sala-globo.emoji { padding: 0.45em; }
@@ -1002,19 +1003,19 @@
     .sala-resp-nombre { font-size: 1em; line-height: 1.1; color: #5a55ab; font-weight: 800; margin: 0 0 0.35em 0.1em; overflow-wrap: anywhere; }
     .sala-resp .sala-globo-ia {
       position: relative; box-sizing: border-box; max-width: 100%; padding: 0.6em 0.95em; border-radius: 0.2em 1em 1em 1em;
-      background: #7378cf; color: #ffffff; font-size: 1.1em; line-height: 1.25; font-weight: 800;
-      -webkit-text-stroke: 0.14em #3d4196; paint-order: stroke fill;
+      background: var(--gia-bg, #7378cf); color: var(--gia-tx, #ffffff); font-size: 1.1em; line-height: 1.25; font-weight: 800;
+      -webkit-text-stroke: 0.14em var(--gia-trazo, #3d4196); paint-order: stroke fill;
       white-space: pre-wrap; overflow-wrap: anywhere; box-shadow: 0 0.12em 0.35em rgba(60, 60, 140, 0.25);
       transform-origin: top left; animation: sala-globo-nace 0.25s ease-out;
     }
     .sala-resp .sala-globo-ia::after {      /* la colita de arriba a la izquierda */
-      content: ""; position: absolute; top: 0; left: -0.5em; width: 0.9em; height: 0.8em; background: #7378cf;
+      content: ""; position: absolute; top: 0; left: -0.5em; width: 0.9em; height: 0.8em; background: var(--gia-bg, #7378cf);
       clip-path: polygon(100% 0, 0 0, 100% 100%);
     }
     .sala-resp .sala-globo-ia.emoji { padding: 0.45em; }
     .sala-resp .sala-globo-ia.emoji img { width: 2.6em; height: 2.6em; display: block; }
     .sala-resp .sala-globo-ia.pensando { padding: 0.8em 1.05em; display: flex; align-items: center; gap: 0.38em; -webkit-text-stroke: 0; }
-    .sala-punto { width: 0.62em; height: 0.62em; border-radius: 50%; background: #ffffff; display: block; animation: sala-punto 1s ease-in-out infinite; }
+    .sala-punto { width: 0.62em; height: 0.62em; border-radius: 50%; background: var(--gia-tx, #ffffff); display: block; animation: sala-punto 1s ease-in-out infinite; }
     .sala-punto:nth-child(2) { animation-delay: 0.16s; }
     .sala-punto:nth-child(3) { animation-delay: 0.32s; }
     @keyframes sala-punto { 0%, 60%, 100% { transform: translateY(0); opacity: 0.55; } 30% { transform: translateY(-0.4em); opacity: 1; } }
@@ -1461,7 +1462,7 @@
       border-right: 3px solid #b3b7f0;
     }
 
-    .ajustes-der { padding-left: 22px; }   /* aquí irán las siguientes secciones */
+    .ajustes-der { padding-left: 22px; min-width: 0; }   /* aquí irán las siguientes secciones */
 
     .ajustes-etiqueta {
       margin: 0 4px 10px;
@@ -1844,7 +1845,7 @@
       }
 
       .ajustes-cuerpo {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         padding: 18px 16px 22px;
         border-radius: 0 0 25px 25px;
       }
@@ -1863,6 +1864,33 @@
 
       .preview { max-width: 260px; }
     }
+  /* ----- Ajustes: colores de los globos de chat ----- */
+    .globos-tarjeta { padding: 16px 20px 18px; background: #d8daff; border: 3px solid #c0c3fb; border-radius: 30px; }
+    .globos-prev { display: flex; flex-direction: column; gap: 12px; padding: 16px 20px 18px; border-radius: 22px; background: linear-gradient(180deg, #f6f7ff, #e3e2fa); box-shadow: inset 0 0 0 3px #c0c3fb; overflow: hidden; }
+    .gl-ia, .gl-mi { position: relative; max-width: 78%; padding: 9px 15px; font-size: 17px; line-height: 1.25; font-weight: 800; box-shadow: 0 2px 6px rgba(60, 60, 140, 0.25); }
+    .gl-mi { align-self: flex-end; margin-right: 10px; border-radius: 16px 3px 16px 16px; background: var(--gmi-bg, #ffec5f); color: var(--gmi-tx, #ffffff); -webkit-text-stroke: 2.2px var(--gmi-trazo, #000000); paint-order: stroke fill; box-shadow: 0 2px 6px rgba(60, 60, 140, 0.25), inset 0 0 0 2px var(--gmi-ring, #e8d86b); }
+    .gl-mi::after { content: ""; position: absolute; top: 0; right: -8px; width: 14px; height: 13px; background: var(--gmi-bg, #ffec5f); clip-path: polygon(0 0, 100% 0, 0 100%); }
+    .gl-ia { align-self: flex-start; margin-left: 10px; border-radius: 3px 16px 16px 16px; background: var(--gia-bg, #7378cf); color: var(--gia-tx, #ffffff); -webkit-text-stroke: 2.2px var(--gia-trazo, #3d4196); paint-order: stroke fill; }
+    .gl-ia::after { content: ""; position: absolute; top: 0; left: -8px; width: 14px; height: 13px; background: var(--gia-bg, #7378cf); clip-path: polygon(100% 0, 0 0, 100% 100%); }
+    .gl-tabs { display: flex; gap: 8px; margin: 14px 0 12px; }
+    .gl-tab { flex: 1 1 0; min-width: 0; padding: 9px 8px; font: inherit; font-size: 16px; font-weight: 800; line-height: 1.15; color: #5a5ea8; background: #c9ccfb; border: 3px solid #b3b7f0; border-radius: 18px; cursor: pointer; }
+    .gl-tab[aria-selected="true"] { color: #fff; background: #4a7fe8; border-color: #1b2a66; }
+    .gl-campo { margin-top: 10px; }
+    .gl-etq { margin: 0 2px 6px; font-size: 16px; font-weight: 800; color: #5a5ea8; }
+    .gl-fila { display: flex; align-items: center; gap: 10px; }
+    .gl-color { flex: 0 0 auto; width: 48px; height: 40px; padding: 0; border: 3px solid #1b2a66; border-radius: 12px; background: none; cursor: pointer; }
+    .gl-hex { flex: 1 1 auto; min-width: 0; height: 40px; box-sizing: border-box; padding: 0 12px; font: inherit; font-size: 18px; font-weight: 800; letter-spacing: 0.03em; color: #2f3262; background: #fff; border: 3px solid #b3b7f0; border-radius: 12px; outline: none; }
+    .gl-hex:focus { border-color: #4a7fe8; }
+    .gl-hex.malo { border-color: #e0405f; }
+    .gl-paleta { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
+    .gl-muestra { width: 26px; height: 26px; padding: 0; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 0 0 2px #8f94dc; cursor: pointer; }
+    .gl-muestra[aria-pressed="true"] { box-shadow: 0 0 0 3px #1b2a66; }
+    .gl-error { margin: 6px 2px 0; font-size: 14px; font-weight: 800; color: #c4264a; }
+    .gl-error[hidden] { display: none; }
+    .gl-pie { display: flex; justify-content: flex-end; margin-top: 14px; }
+    .gl-pie .btn-chico { width: auto; padding: 0 22px; }
+    .gl-pie[hidden] { display: none; }
+    @media (max-width: 700px) { .gl-ia, .gl-mi { max-width: 90%; } .gl-pie .btn-chico { width: 100%; } }
   .fondo-botones { display: flex; gap: 0.6em; justify-content: center; flex-wrap: wrap; }
     .btn-restablecer[hidden] { display: none; }
     .fondo-botones .btn-azul { flex: 1 1 auto; width: auto; min-width: 7.5em; padding: 0 1.1em; font-size: 20px; white-space: nowrap; -webkit-text-stroke-width: 3.5px; }
@@ -2422,6 +2450,42 @@
             </button>
           </div>
 
+
+          <!-- Colores de los globos de chat -->
+          <div class="ajustes-etiqueta" style="margin-top: 22px;" data-i18n="globos_seccion">Globos de chat</div>
+          <div class="globos-tarjeta">
+            <div class="ajuste-titulo" data-i18n="globos_titulo">Colores de los globos</div>
+            <div class="ajuste-desc" style="margin-bottom: 12px;" data-i18n="globos_desc">Cambia los colores de los globos de la conversación.</div>
+            <div class="globos-prev" aria-hidden="true">
+              <div class="gl-ia" data-i18n="globos_prev_ia">¡Muy bien! Vamos a platicar</div>
+              <div class="gl-mi" data-i18n="globos_prev_mi">¡Hola! ¿Cómo estás?</div>
+            </div>
+            <div class="gl-tabs" role="tablist">
+              <button class="gl-tab" id="gl-tab-mi" type="button" role="tab" aria-selected="true" data-i18n="globos_mios">Mis globos (MyCookie)</button>
+              <button class="gl-tab" id="gl-tab-ia" type="button" role="tab" aria-selected="false" data-i18n="globos_pj">Globos de la personaje</button>
+            </div>
+            <div class="gl-campo">
+              <div class="gl-etq" data-i18n="globos_fondo">Color del globo</div>
+              <div class="gl-fila">
+                <input class="gl-color" id="gl-bg-color" type="color" data-i18n-aria="globos_elegir" aria-label="Paleta de colores">
+                <input class="gl-hex" id="gl-bg-hex" type="text" maxlength="7" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="Hex" placeholder="#RRGGBB">
+              </div>
+              <div class="gl-paleta" id="gl-bg-pal"></div>
+            </div>
+            <div class="gl-campo">
+              <div class="gl-etq" data-i18n="globos_texto">Color del texto</div>
+              <div class="gl-fila">
+                <input class="gl-color" id="gl-tx-color" type="color" data-i18n-aria="globos_elegir" aria-label="Paleta de colores">
+                <input class="gl-hex" id="gl-tx-hex" type="text" maxlength="7" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="Hex" placeholder="#RRGGBB">
+              </div>
+              <div class="gl-paleta" id="gl-tx-pal"></div>
+            </div>
+            <p class="gl-error" id="gl-error" role="alert" hidden data-i18n="globos_invalido">Código hex no válido (ejemplo: #7378cf)</p>
+            <div class="gl-pie" id="gl-pie" hidden>
+              <button class="btn-azul btn-chico" id="gl-reset" type="button" data-i18n="restablecer">Restablecer</button>
+            </div>
+          </div>
+
         </section>
 
       </div>
@@ -2972,6 +3036,23 @@
       tr: { ia_vision: "Modelin görme yeteneği var (emojileri görsel olarak görür ve karakter emoji gönderebilir)." },
     };
     Object.keys(TEXTOS_VIS).forEach(function (codigo) { Object.assign(TEXTOS[codigo], TEXTOS_VIS[codigo]); });
+    const TEXTOS_GLOBOS = {
+      es: { globos_seccion: "Globos de chat", globos_titulo: "Colores de los globos", globos_desc: "Cambia los colores de los globos de la conversación.", globos_mios: "Mis globos (MyCookie)", globos_pj: "Globos de la personaje", globos_fondo: "Color del globo", globos_texto: "Color del texto", globos_invalido: "Código hex no válido (ejemplo: #7378cf)", globos_prev_mi: "¡Hola! ¿Cómo estás?", globos_prev_ia: "¡Muy bien! Vamos a platicar", globos_elegir: "Paleta de colores" },
+      en: { globos_seccion: "Chat bubbles", globos_titulo: "Bubble colors", globos_desc: "Change the colors of the conversation bubbles.", globos_mios: "My bubbles (MyCookie)", globos_pj: "Character's bubbles", globos_fondo: "Bubble color", globos_texto: "Text color", globos_invalido: "Invalid hex code (example: #7378cf)", globos_prev_mi: "Hi! How are you?", globos_prev_ia: "I'm great! Let's chat", globos_elegir: "Color palette" },
+      de: { globos_seccion: "Chat-Blasen", globos_titulo: "Blasenfarben", globos_desc: "Ändere die Farben der Sprechblasen im Chat.", globos_mios: "Meine Blasen (MyCookie)", globos_pj: "Blasen des Charakters", globos_fondo: "Blasenfarbe", globos_texto: "Textfarbe", globos_invalido: "Ungültiger Hex-Code (Beispiel: #7378cf)", globos_prev_mi: "Hi! Wie geht's?", globos_prev_ia: "Super! Lass uns quatschen", globos_elegir: "Farbpalette" },
+      pt: { globos_seccion: "Balões de chat", globos_titulo: "Cores dos balões", globos_desc: "Altere as cores dos balões da conversa.", globos_mios: "Meus balões (MyCookie)", globos_pj: "Balões do personagem", globos_fondo: "Cor do balão", globos_texto: "Cor do texto", globos_invalido: "Código hex inválido (exemplo: #7378cf)", globos_prev_mi: "Oi! Como você está?", globos_prev_ia: "Muito bem! Vamos conversar", globos_elegir: "Paleta de cores" },
+      ru: { globos_seccion: "Облачка чата", globos_titulo: "Цвета облачков", globos_desc: "Измените цвета облачков в переписке.", globos_mios: "Мои облачка (MyCookie)", globos_pj: "Облачка персонажа", globos_fondo: "Цвет облачка", globos_texto: "Цвет текста", globos_invalido: "Неверный hex-код (пример: #7378cf)", globos_prev_mi: "Привет! Как дела?", globos_prev_ia: "Отлично! Давай поболтаем", globos_elegir: "Палитра цветов" },
+      ko: { globos_seccion: "채팅 말풍선", globos_titulo: "말풍선 색상", globos_desc: "대화 말풍선의 색상을 바꿉니다.", globos_mios: "내 말풍선 (MyCookie)", globos_pj: "캐릭터 말풍선", globos_fondo: "말풍선 색상", globos_texto: "글자 색상", globos_invalido: "잘못된 HEX 코드입니다 (예: #7378cf)", globos_prev_mi: "안녕! 잘 지내?", globos_prev_ia: "아주 좋아! 얘기하자", globos_elegir: "색상 팔레트" },
+      zh: { globos_seccion: "聊天气泡", globos_titulo: "气泡颜色", globos_desc: "更改对话气泡的颜色。", globos_mios: "我的气泡（MyCookie）", globos_pj: "角色的气泡", globos_fondo: "气泡颜色", globos_texto: "文字颜色", globos_invalido: "十六进制代码无效（例如：#7378cf）", globos_prev_mi: "你好！你好吗？", globos_prev_ia: "很好！我们聊聊吧", globos_elegir: "调色板" },
+      th: { globos_seccion: "กรอบแชท", globos_titulo: "สีของกรอบข้อความ", globos_desc: "เปลี่ยนสีของกรอบข้อความในการสนทนา", globos_mios: "กรอบของฉัน (MyCookie)", globos_pj: "กรอบของตัวละคร", globos_fondo: "สีกรอบ", globos_texto: "สีข้อความ", globos_invalido: "รหัส hex ไม่ถูกต้อง (ตัวอย่าง: #7378cf)", globos_prev_mi: "สวัสดี! เป็นไงบ้าง?", globos_prev_ia: "สบายดี! มาคุยกัน", globos_elegir: "จานสี" },
+      vi: { globos_seccion: "Bong bóng chat", globos_titulo: "Màu bong bóng", globos_desc: "Đổi màu các bong bóng trong cuộc trò chuyện.", globos_mios: "Bong bóng của tôi (MyCookie)", globos_pj: "Bong bóng của nhân vật", globos_fondo: "Màu bong bóng", globos_texto: "Màu chữ", globos_invalido: "Mã hex không hợp lệ (ví dụ: #7378cf)", globos_prev_mi: "Chào! Bạn khỏe không?", globos_prev_ia: "Rất khỏe! Cùng trò chuyện nào", globos_elegir: "Bảng màu" },
+      fr: { globos_seccion: "Bulles de chat", globos_titulo: "Couleurs des bulles", globos_desc: "Change les couleurs des bulles de la conversation.", globos_mios: "Mes bulles (MyCookie)", globos_pj: "Bulles du personnage", globos_fondo: "Couleur de la bulle", globos_texto: "Couleur du texte", globos_invalido: "Code hex invalide (exemple : #7378cf)", globos_prev_mi: "Salut ! Comment vas-tu ?", globos_prev_ia: "Très bien ! Discutons", globos_elegir: "Palette de couleurs" },
+      it: { globos_seccion: "Fumetti della chat", globos_titulo: "Colori dei fumetti", globos_desc: "Cambia i colori dei fumetti della conversazione.", globos_mios: "I miei fumetti (MyCookie)", globos_pj: "Fumetti del personaggio", globos_fondo: "Colore del fumetto", globos_texto: "Colore del testo", globos_invalido: "Codice hex non valido (esempio: #7378cf)", globos_prev_mi: "Ciao! Come stai?", globos_prev_ia: "Benissimo! Chiacchieriamo", globos_elegir: "Tavolozza dei colori" },
+      ja: { globos_seccion: "チャットの吹き出し", globos_titulo: "吹き出しの色", globos_desc: "会話の吹き出しの色を変更します。", globos_mios: "自分の吹き出し（MyCookie）", globos_pj: "キャラクターの吹き出し", globos_fondo: "吹き出しの色", globos_texto: "文字の色", globos_invalido: "無効なHEXコードです（例：#7378cf）", globos_prev_mi: "こんにちは！元気？", globos_prev_ia: "元気だよ！おしゃべりしよう", globos_elegir: "カラーパレット" },
+      id: { globos_seccion: "Balon chat", globos_titulo: "Warna balon", globos_desc: "Ubah warna balon percakapan.", globos_mios: "Balon saya (MyCookie)", globos_pj: "Balon karakter", globos_fondo: "Warna balon", globos_texto: "Warna teks", globos_invalido: "Kode hex tidak valid (contoh: #7378cf)", globos_prev_mi: "Hai! Apa kabar?", globos_prev_ia: "Baik sekali! Ayo ngobrol", globos_elegir: "Palet warna" },
+      tr: { globos_seccion: "Sohbet balonları", globos_titulo: "Balon renkleri", globos_desc: "Konuşma balonlarının renklerini değiştir.", globos_mios: "Balonlarım (MyCookie)", globos_pj: "Karakterin balonları", globos_fondo: "Balon rengi", globos_texto: "Metin rengi", globos_invalido: "Geçersiz hex kodu (örnek: #7378cf)", globos_prev_mi: "Selam! Nasılsın?", globos_prev_ia: "Çok iyiyim! Hadi sohbet edelim", globos_elegir: "Renk paleti" },
+    };
+    Object.keys(TEXTOS_GLOBOS).forEach(function (codigo) { Object.assign(TEXTOS[codigo], TEXTOS_GLOBOS[codigo]); });
     const TEXTOS_BLOQ = {
       es: { chat_sin_pers: "Primero define la personalidad de este personaje con el engrane ⚙ de la lista." },
       en: { chat_sin_pers: "First set this character's personality with the ⚙ gear in the list." },
@@ -5256,6 +5337,99 @@
         if (e.key === "Escape" && estaAbierta(modalBv)) { e.stopImmediatePropagation(); cerrarBienvenida(); }
       }, true);
       setTimeout(function () { mostrarModal(modalBv); document.getElementById("bv-ok").focus(); }, 400);
+    })();
+
+    // ===================== COLORES DE LOS GLOBOS DE CHAT =====================
+    // Se guardan en este navegador. Cada lado (mi = tus globos, ia = los de la personaje) tiene color de globo (bg) y de texto (tx).
+    const CLAVE_GLOBOS = "cookiechat_colores_globos";
+    const GLOBOS_DEF = { mi: { bg: "#ffec5f", tx: "#ffffff" }, ia: { bg: "#7378cf", tx: "#ffffff" } };
+    const GLOBOS_PALETA = ["#ffffff", "#2a2e7a", "#000000", "#7378cf", "#f2709b", "#ffd1e3", "#c9f5d9", "#fff1b8", "#cfeaff", "#e2d4ff", "#ffb866", "#3fa0ef"];
+    function hexNormal(v) {
+      v = String(v || "").trim().replace(/^#/, "");
+      if (/^[0-9a-f]{3}$/i.test(v)) v = v.split("").map(function (c) { return c + c; }).join("");
+      return /^[0-9a-f]{6}$/i.test(v) ? "#" + v.toLowerCase() : null;
+    }
+    function hexRgb(h) { return [1, 3, 5].map(function (i) { return parseInt(h.slice(i, i + 2), 16); }); }
+    function rgbHex(r) { return "#" + r.map(function (x) { return Math.max(0, Math.min(255, Math.round(x))).toString(16).padStart(2, "0"); }).join(""); }
+    function mezclar(a, b, k) { const x = hexRgb(a), y = hexRgb(b); return rgbHex(x.map(function (v, i) { return v + (y[i] - v) * k; })); }
+    function luz(h) { const c = hexRgb(h).map(function (v) { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; }
+
+    let globos = { mi: {}, ia: {} };                    // solo lo que el usuario cambió
+    (function () {
+      try {
+        const o = JSON.parse(Guardado.leer(CLAVE_GLOBOS) || "{}") || {};
+        ["mi", "ia"].forEach(function (l) { ["bg", "tx"].forEach(function (c) { const h = o[l] && hexNormal(o[l][c]); if (h) globos[l][c] = h; }); });
+      } catch (e) {}
+    })();
+    function colorGlobo(l, c) { return globos[l][c] || GLOBOS_DEF[l][c]; }
+    function aplicarGlobos() {
+      const st = document.documentElement.style;
+      const mibg = colorGlobo("mi", "bg"), iabg = colorGlobo("ia", "bg"), iatx = colorGlobo("ia", "tx");
+      st.setProperty("--gmi-bg", mibg); st.setProperty("--gmi-tx", colorGlobo("mi", "tx"));
+      const mitx = colorGlobo("mi", "tx");
+      st.setProperty("--gmi-trazo", luz(mitx) > luz(mibg) ? "#000000" : "transparent");   // texto claro: contorno negro, como en CookieChat
+      st.setProperty("--gmi-ring", mezclar(mibg, "#5a5ab4", 0.14));
+      st.setProperty("--gia-bg", iabg); st.setProperty("--gia-tx", iatx);
+      // contorno del texto de la personaje: solo si el texto es más claro que el globo (como el diseño original)
+      st.setProperty("--gia-trazo", luz(iatx) > luz(iabg) ? mezclar(iabg, "#000000", 0.45) : "transparent");
+    }
+    function guardarGlobos() {
+      const o = { mi: globos.mi, ia: globos.ia };
+      if (!Object.keys(o.mi).length && !Object.keys(o.ia).length) Guardado.borrar(CLAVE_GLOBOS);
+      else Guardado.guardar(CLAVE_GLOBOS, JSON.stringify(o));
+    }
+    aplicarGlobos();
+
+    (function () {
+      const $ = function (id) { return document.getElementById(id); };
+      const tabs = { mi: $("gl-tab-mi"), ia: $("gl-tab-ia") };
+      const campos = {
+        bg: { color: $("gl-bg-color"), hex: $("gl-bg-hex"), pal: $("gl-bg-pal") },
+        tx: { color: $("gl-tx-color"), hex: $("gl-tx-hex"), pal: $("gl-tx-pal") }
+      };
+      const error = $("gl-error"), pie = $("gl-pie");
+      let lado = "mi";
+
+      function refrescar() {
+        ["bg", "tx"].forEach(function (c) {
+          const v = colorGlobo(lado, c), f = campos[c];
+          f.color.value = v; f.hex.value = v; f.hex.classList.remove("malo");
+          f.pal.querySelectorAll(".gl-muestra").forEach(function (m) { m.setAttribute("aria-pressed", m.dataset.c === v ? "true" : "false"); });
+        });
+        error.hidden = true;
+        pie.hidden = !Object.keys(globos[lado]).length;
+        tabs.mi.setAttribute("aria-selected", lado === "mi" ? "true" : "false");
+        tabs.ia.setAttribute("aria-selected", lado === "ia" ? "true" : "false");
+      }
+      function poner(c, hex) {
+        if (hex === GLOBOS_DEF[lado][c]) delete globos[lado][c]; else globos[lado][c] = hex;
+        aplicarGlobos(); guardarGlobos();
+      }
+      ["bg", "tx"].forEach(function (c) {
+        const f = campos[c];
+        GLOBOS_PALETA.forEach(function (h) {
+          const b = document.createElement("button");
+          b.type = "button"; b.className = "gl-muestra"; b.dataset.c = h; b.style.background = h; b.title = h; b.setAttribute("aria-label", h);
+          b.addEventListener("click", function () { poner(c, h); refrescar(); });
+          f.pal.appendChild(b);
+        });
+        f.color.addEventListener("input", function () {            // paleta del navegador
+          const h = hexNormal(f.color.value); if (!h) return;
+          poner(c, h); f.hex.value = h; f.hex.classList.remove("malo"); error.hidden = true; pie.hidden = !Object.keys(globos[lado]).length;
+          f.pal.querySelectorAll(".gl-muestra").forEach(function (m) { m.setAttribute("aria-pressed", m.dataset.c === h ? "true" : "false"); });
+        });
+        f.hex.addEventListener("input", function () {              // código hex escrito a mano
+          const h = hexNormal(f.hex.value);
+          if (!h) { f.hex.classList.add("malo"); error.hidden = false; return; }
+          f.hex.classList.remove("malo"); error.hidden = true;
+          poner(c, h); f.color.value = h; pie.hidden = !Object.keys(globos[lado]).length;
+          f.pal.querySelectorAll(".gl-muestra").forEach(function (m) { m.setAttribute("aria-pressed", m.dataset.c === h ? "true" : "false"); });
+        });
+        f.hex.addEventListener("blur", function () { if (!hexNormal(f.hex.value)) refrescar(); else f.hex.value = colorGlobo(lado, c); });
+      });
+      Object.keys(tabs).forEach(function (l) { tabs[l].addEventListener("click", function () { lado = l; refrescar(); }); });
+      $("gl-reset").addEventListener("click", function () { globos[lado] = {}; aplicarGlobos(); guardarGlobos(); refrescar(); });
+      refrescar();
     })();
 </script>
 
